@@ -208,6 +208,16 @@ Al consultar `POST /api/v1/alerts/snapshot-bfs` con `fecha_observada = "2023-02-
 ### 6.3 Verificación Funcional y Pruebas Automatizadas
 La suite `python -m unittest discover -s tests -v` ejecutó **9 pruebas unitarias y de integración** (`TestGeographyAndBfs`, `TestDecisionPolicyAndPsi`, `TestDataAndApiIntegration`) aprobando **9/9 en 1.945 s** sin advertencias, verificando BFS, no-fuga temporal, PSI y todos los endpoints REST de FastAPI. Adicionalmente, la prueba de humo en vivo con `uvicorn` confirmó respuestas HTTP 200 OK y verificación de integridad SHA-256 en producción simulada.
 
+### 6.4 Evidencia de Despliegue Real en Databricks Cloud (Serverless + Unity Catalog + MLflow)
+El sistema fue desplegado y ejecutado exitosamente en Databricks (`https://dbc-aa96b0f4-0b58.cloud.databricks.com`, perfil OAuth2 `el-nino-peru-dev`) mediante `databricks bundle deploy -t dev` y `databricks bundle run el_nino_medallion_mlops_job -t dev`:
+- **Ejecución del Job Serverless (`STANDARD`):** Job ID `1047394018549341`, Run ID `766255054300114`, estado **`TERMINATED SUCCESS`** (`bronze_silver_etl` → `gold_mlflow_train_bfs`).
+- **Tablas Delta Lake en Unity Catalog (`workspace.el_nino_peru`):**
+  - `workspace.el_nino_peru.bronze_el_nino_peru`: `110,160` registros.
+  - `workspace.el_nino_peru.silver_el_nino_peru`: `110,160` registros enriquecidos por macroregión y gradiente costero.
+  - `workspace.el_nino_peru.gold_alertas_bfs`: `64` nodos propagados por niveles BFS (`nivel 0`: 8 celdas, `nivel 1`: 15, `nivel 2`: 22, `nivel 3`: 19).
+- **Experimento MLflow (`/Shared/el_nino_peru_mlops`, ID `1669761435886235`, Run `fa1c78d37b5e4ca4b22d13eec25b896f`):**
+  - `ap_test = 0.2902`, `roc_auc_test = 0.6948`, `recall_test = 0.7396`, `precision_test = 0.1888`, `f1_test = 0.3008`, `reg_skill_test = +0.0802` (`+8.02%`), con modelos serializados `clasificador_svm` y `regresor_ridge`.
+
 ---
 
 ## 7. Análisis de Calidad: Rendimiento, Escalabilidad, Mantenibilidad y Trazabilidad
