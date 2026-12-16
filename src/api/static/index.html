@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Inteligente El Niño – Perú | MLOps &amp; BFS</title>
+  <link rel="stylesheet" href="/static/tokens.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="layout-shell">
+    <header class="topbar">
+      <div>
+        <h1 class="topbar-title">Sistema de Alerta Temprana El Niño – Perú</h1>
+        <p class="topbar-subtitle">Plataforma MLOps · Predicción de lluvias extremas (A+B+C+D) + Propagación Espacial BFS</p>
+      </div>
+      <div id="health-badge" class="badge badge-info">Verificando sistema...</div>
+    </header>
+
+    <section class="controls-bar" aria-label="Controles de simulación productiva">
+      <div class="field">
+        <label for="select-fecha">Mes observado</label>
+        <select id="select-fecha"></select>
+      </div>
+      <div class="field">
+        <label for="select-region">Región objetivo</label>
+        <select id="select-region">
+          <option value="costa_norte">Costa Norte (Principal)</option>
+          <option value="nacional">Todo el Perú (Comparativo)</option>
+          <option value="resto_costa">Resto de Costa</option>
+          <option value="sierra">Sierra</option>
+          <option value="selva">Selva</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="input-bfs-depth">Profundidad BFS (saltos)</label>
+        <input id="input-bfs-depth" type="number" min="1" max="6" value="3" />
+      </div>
+      <button id="btn-evaluar" class="btn">Evaluar Escenario + BFS</button>
+      <button id="btn-drift" class="btn btn-secondary">Auditar Deriva PSI</button>
+    </section>
+
+    <section id="global-state-container"></section>
+
+    <section class="kpi-grid" id="kpi-container"></section>
+
+    <section class="two-col">
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">Mapa de Riesgo y Celdas Alcanzadas</h2>
+          <span id="badge-focos" class="badge badge-info">BFS</span>
+        </div>
+        <svg id="map-svg" class="map-canvas" viewBox="-82.5 -19.5 15 20" preserveAspectRatio="xMidYMid meet"></svg>
+        <p class="kpi-hint">Rojo: Alerta Roja | Ámbar: Vigilancia | Borde celeste: Alcanzado por propagación BFS</p>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">Árbol de Propagación Territorial (BFS)</h2>
+          <span id="badge-bfs-total" class="badge badge-info">0 nodos</span>
+        </div>
+        <div id="bfs-tree-container" class="scroll-box"></div>
+      </article>
+    </section>
+
+    <section class="two-col">
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">Benchmark MLOps de Modelos (Validación vs Test)</h2>
+        </div>
+        <div id="models-table-container" class="scroll-box"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">Monitoreo de Deriva (PSI) y Telemetría</h2>
+          <span id="badge-drift-status" class="badge badge-info">Sin auditar</span>
+        </div>
+        <div id="drift-container" class="scroll-box"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

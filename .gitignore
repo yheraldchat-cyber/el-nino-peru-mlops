@@ -1,0 +1,12 @@
+# Datos masivos (>100 MB no permitidos en GitHub; se usa data/processed/piscop_1deg_base.parquet de 1.8 MB)
+dataset_el_nino_peru_mensual.csv
+*.zip
+
+# Entornos y caché Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.databricks/
+*.log

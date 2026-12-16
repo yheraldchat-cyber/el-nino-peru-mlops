@@ -1,0 +1,18 @@
+{
+  "comparacion_clasificacion.csv": "cd342536b84f6edd6ef1f1cacf3ca0fd803cbb1e6040b90a91dd145bc975c129",
+  "comparacion_regresion.csv": "6bf0ac0982db5833126030e0499e4ecb9c6bbbc5c197bed45f5248375c9868b0",
+  "contrato.json": "e37097fb0c6a5cda1a7a780eaa8901c89e7a93bdecff45da4d1e5f17f4fe835f",
+  "evidencia.json": "5fb0aee9cb97ac482fbe93ef76653d1a0307f9f5b53df2f6a951ebda6cce7803",
+  "historial_CNN1D.csv": "4e9cfdb15e0b457611ad77cd9798c48936d961cbe5111342d3ea3c0862ce87d1",
+  "historial_CNN_LSTM.csv": "ea2040f66d1f961013acc678741c230840ba87e455535b06a8552b1e5fb06458",
+  "historial_GRU.csv": "a91171b01af88c796f706e376d648fb7de0c0df246316bc59fc2add8b0bf2176",
+  "historial_LSTM.csv": "68b5c01ea1efdcf9e46201d90f98fa1a165319732151c02658880aab42902587",
+  "historial_MLP.csv": "da784d099fcdfeeba9174599b566d65b64bbd4c7d6f66eefccf068344572ac31",
+  "historial_Transformer.csv": "8f84928efef7278169d4876ba76745bee9b09c95cb8448d872cd56435eed3e7a",
+  "in_stats.parquet": "a5f86edefb4ba185e56d72ef368701e4677ce20129b4d96ec1161fea50c16190",
+  "modelo_clasificacion.joblib": "83f57737bf034787660503ce89585981d91e1c723c69a619a0b45251a385bf59",
+  "predicciones_test.csv": "f3577bf4f8021cd67d778afa0f7900848152f423b21467a7a6115d1b86314263",
+  "referencia_psi.json": "4392890ee136dc8b7eece10670c5fdcecdceb1e95d74e54e9ee76d8592e65151",
+  "regresion/modelo_regresion.pt": "28ec1d38656a0ed9c4db61171bdd48721b60b6750037bb855811109a3046d4b8",
+  "scaler.joblib": "6ff476f90ac0460e6b7aee1998911e66d066c4c0d984a44d7dcb79ba18c505c7"
+}

@@ -1,0 +1,106 @@
+{
+  "run_id": "20261216_032211_a36bae4e",
+  "created_utc": "2026-12-16T03:22:46.047877+00:00",
+  "region_objetivo": "costa_norte",
+  "splits": {
+    "train": [
+      1981,
+      1982,
+      1983,
+      1984,
+      1985,
+      1986,
+      1987,
+      1988,
+      1989,
+      1990,
+      1991,
+      1992,
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007
+    ],
+    "validacion": [
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+    ],
+    "test": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "n_ventanas": {
+    "train": 3510,
+    "validacion": 1215,
+    "test": 1215
+  },
+  "campeon_clasificacion": "DecisionTree",
+  "metricas_test_clasificacion": {
+    "umbral": 0.11,
+    "accuracy": 0.7300411522633745,
+    "ROC_AUC": 0.4591286048853338,
+    "AP": 0.15215009511758326,
+    "precision": 0.0748663101604278,
+    "recall": 0.08284023668639054,
+    "F1": 0.07865168539325842,
+    "tasa_alertas": 0.15390946502057612,
+    "TP": 14,
+    "TN": 873,
+    "FP": 173,
+    "FN": 155,
+    "J": 818250
+  },
+  "p95_latencia_ms": 0.4216,
+  "campeon_regresion": "GRU",
+  "metricas_test_regresion": {
+    "modelo": "GRU",
+    "rmse_val": 0.7222562352958094,
+    "skill_val": -0.009345228253307525,
+    "rmse_test": 0.8658885678494509,
+    "mae_test": 0.6207522749900818,
+    "corr_test": 0.3943884857155623,
+    "skill_test": 0.08232438823576538,
+    "segundos": 4.101
+  },
+  "checks": {
+    "periodos_disjuntos": true,
+    "dimensiones_correctas": true,
+    "sin_nan_ni_inf": true,
+    "probabilidades_acotadas": true,
+    "repetibilidad_inferencia": true
+  },
+  "mejoras_aplicadas": [
+    "A: Enfoque regional (Costa Norte vs Nacional)",
+    "B: Objetivo estandarizado Z-score por celda/mes aprendido solo en train",
+    "C: Filtrado operativo a temporada de lluvias (dic-abr)",
+    "D: Selecci\u00f3n de umbral con restricci\u00f3n anti-degeneraci\u00f3n y costo 20:1",
+    "Feature f\u00edsica: gradiente_costero (Ni\u00f1o 1+2 - Ni\u00f1o 3.4)",
+    "Fix bug: WINDOW_SIZE din\u00e1mico en arquitecturas PyTorch"
+  ]
+}

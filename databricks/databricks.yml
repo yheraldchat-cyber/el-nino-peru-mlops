@@ -1,0 +1,43 @@
+bundle:
+  name: el-nino-peru-mlops
+
+variables:
+  catalog_name:
+    default: workspace
+  schema_name:
+    default: el_nino_peru
+
+resources:
+  jobs:
+    el_nino_medallion_mlops_job:
+      name: "[${bundle.target}] El Nino Peru - Pipeline Medallion + MLflow + BFS"
+      schedule:
+        quartz_cron_expression: "0 0 6 2 * ?"
+        timezone_id: "America/Lima"
+        pause_status: PAUSED
+      tasks:
+        - task_key: bronze_silver_etl
+          notebook_task:
+            notebook_path: ./01_bronze_silver_spark.py
+            base_parameters:
+              catalog_name: ${var.catalog_name}
+              schema_name: ${var.schema_name}
+              grados: "1.0"
+        - task_key: gold_mlflow_train_bfs
+          depends_on:
+            - task_key: bronze_silver_etl
+          notebook_task:
+            notebook_path: ./02_gold_mlflow_train_bfs.py
+            base_parameters:
+              catalog_name: ${var.catalog_name}
+              schema_name: ${var.schema_name}
+              region_objetivo: "costa_norte"
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+    variables:
+      catalog_name: prod_catalog

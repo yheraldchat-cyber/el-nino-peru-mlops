@@ -1,0 +1,7 @@
+command:
+  - streamlit
+  - run
+  - streamlit_app.py
+env:
+  - name: ELNINO_INTERNAL_API_PORT
+    value: "8001"

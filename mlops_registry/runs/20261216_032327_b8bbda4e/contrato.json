@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "run_id": "20261216_032327_b8bbda4e",
+  "region_objetivo": "costa_norte",
+  "modelo_clasificacion": "SVM",
+  "formato_clasificacion": "joblib",
+  "modelo_regresion": "GRU",
+  "formato_regresion": "torch_state_dict",
+  "variables": [
+    "nino12",
+    "gradiente_costero",
+    "z_anomalia_in",
+    "mes_sin",
+    "mes_cos",
+    "latitud",
+    "longitud"
+  ],
+  "ventana": 12,
+  "stride": 1,
+  "horizonte_meses": 1,
+  "umbral_alerta": 0.05,
+  "umbral_vigilancia": 0.033,
+  "temporada_lluvias_meses": [
+    12,
+    1,
+    2,
+    3,
+    4
+  ],
+  "costos": {
+    "FN": 5000,
+    "FP": 250
+  },
+  "desestandarizar_regresion": {
+    "media": 0.002392370020970702,
+    "desviacion": 0.9883129596710205
+  }
+}
