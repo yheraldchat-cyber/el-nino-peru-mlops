@@ -11,6 +11,9 @@ resources:
   jobs:
     el_nino_medallion_mlops_job:
       name: "[${bundle.target}] El Nino Peru - Pipeline Medallion + MLflow + BFS"
+      performance_target: STANDARD
+      tags:
+        aidevkit_project: "ai-dev-kit"
       schedule:
         quartz_cron_expression: "0 0 6 2 * ?"
         timezone_id: "America/Lima"
@@ -22,6 +25,7 @@ resources:
             base_parameters:
               catalog_name: ${var.catalog_name}
               schema_name: ${var.schema_name}
+              bundle_parquet_path: "../data/processed/piscop_1deg_base.parquet"
               grados: "1.0"
         - task_key: gold_mlflow_train_bfs
           depends_on:
