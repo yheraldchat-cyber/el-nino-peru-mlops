@@ -163,6 +163,25 @@ class TestDataAndApiIntegration(unittest.TestCase):
         self.assertEqual(r_dbx.status_code, 200)
         self.assertIn("lakehouse_layers", r_dbx.json())
 
+    def test_manifest_cross_platform_eol_and_tamper(self) -> None:
+        import tempfile
+        from pathlib import Path
+        from src.infrastructure.artifact_repository import ArtifactRepository
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = ArtifactRepository(base_dir=Path(tmp))
+            run_dir = repo.create_run_dir("test_run")
+            (run_dir / "contrato.json").write_bytes(b'{"a": 1}\r\n')
+            (run_dir / "weights.pt").write_bytes(b"\x00\x01\r\n\x02")
+            repo.write_manifest_sha256(run_dir)
+            self.assertTrue(repo.verify_manifest_sha256("test_run"))
+            # Simular checkout en Linux (CRLF -> LF en texto, binario intacto)
+            (run_dir / "contrato.json").write_bytes(b'{"a": 1}\n')
+            self.assertTrue(repo.verify_manifest_sha256("test_run"))
+            # Alteración real de contenido sí debe fallar
+            (run_dir / "contrato.json").write_bytes(b'{"a": 2}\n')
+            self.assertFalse(repo.verify_manifest_sha256("test_run"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

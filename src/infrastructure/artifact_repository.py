@@ -100,9 +100,18 @@ class ArtifactRepository:
     def load_scaler(self, run_id: str) -> Any:
         return joblib.load(self.runs_dir / run_id / "scaler.joblib")
 
+    TEXT_EXTENSIONS = {".json", ".csv", ".txt", ".md"}
+
+    @classmethod
+    def _hash_artifact(cls, path: Path) -> str:
+        raw = path.read_bytes()
+        if path.suffix.lower() in cls.TEXT_EXTENSIONS:
+            raw = raw.replace(b"\r\n", b"\n")
+        return hashlib.sha256(raw).hexdigest()
+
     def write_manifest_sha256(self, run_dir: Path) -> dict[str, str]:
         manifest = {
-            str(f.relative_to(run_dir)).replace("\\", "/"): hashlib.sha256(f.read_bytes()).hexdigest()
+            str(f.relative_to(run_dir)).replace("\\", "/"): self._hash_artifact(f)
             for f in sorted(run_dir.rglob("*"))
             if f.is_file() and f.name != "manifest.json"
         }
@@ -119,8 +128,7 @@ class ArtifactRepository:
             target = run_dir / rel_path
             if not target.exists():
                 return False
-            actual_hash = hashlib.sha256(target.read_bytes()).hexdigest()
-            if actual_hash != expected_hash:
+            if self._hash_artifact(target) != expected_hash:
                 return False
         return True
 
